@@ -1,7 +1,7 @@
 site_name: Amy Gray
 site_url: https://amygray1993.github.io/
 site_description: The portfolio and blog of Amy Gray, a full-stack Lead Engineer who loves building intuitive, accessible products.
-copyright: © Amy Gray. Profile photo © 2026 Stephanie Dreams Photography (@stephaniedreamsphotography), all rights reserved.
+copyright: © Amy Gray. Profile photo © 2026 Stephanie Dreams Photography (@stephaniedreamsphotography), all rights reserved.<br>I count visits with Cloudflare Web Analytics, without cookies.
 
 nav:
   - Home: index.md
