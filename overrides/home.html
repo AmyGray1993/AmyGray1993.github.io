@@ -1,0 +1,114 @@
+{% extends "main.html" %}
+{% set roles_shown = 5 %}
+{% macro role_row(role, open) %}
+  <details class="home-row" {% if open %}open{% endif %}>
+    <summary>
+      <h3 class="home-row__title">{{ role.title }}, {{ role.place }}</h3>
+      <span class="home-label">{{ role.dates }}</span>
+    </summary>
+    <div class="home-row__detail">
+      <p>{{ role.product }}</p>
+      <ul>
+        {% for bullet in role.bullets %}
+          <li>{{ bullet }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </details>
+{% endmacro %}
+{% block htmltitle %}
+  <title>{{ config.site_name }} · Lead Engineer</title>
+{% endblock %}
+{% block container %}
+  <div class="home" data-md-component="content">
+    <section class="home-hero">
+      <div class="home-hero__portrait">
+        <img src="{{ 'assets/amy-gray.jpg' | url }}" alt="Amy Gray, smiling" width="180" height="180">
+        <p class="home-label">Full-stack engineer</p>
+      </div>
+      <div class="home-hero__text">
+        <p class="home-hero__greeting">Hi, I'm Amy Gray.</p>
+        {{ page.content }}
+      </div>
+    </section>
+
+    <section class="home-section" aria-labelledby="skills">
+      <h2 id="skills">Skills</h2>
+      <div class="home-skills">
+        {% for skill in page.meta.skills %}
+          <div class="home-skill">
+            <h3>{{ skill.name }}</h3>
+            <p>{{ skill.text }}</p>
+            <ul class="home-tags">
+              {% for tag in skill.tags %}
+                <li>{{ tag }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="home-section" aria-labelledby="experience">
+      <h2 id="experience">Experience</h2>
+      <div>
+        {% for role in page.meta.roles[:roles_shown] %}
+          {{ role_row(role, loop.first) }}
+        {% endfor %}
+        <details class="home-more">
+          <summary>
+            <span class="home-more__show">Show {{ page.meta.roles[roles_shown:] | length }} earlier roles</span>
+            <span class="home-more__hide">Hide earlier roles</span>
+          </summary>
+          {% for role in page.meta.roles[roles_shown:] %}
+            {{ role_row(role, false) }}
+          {% endfor %}
+        </details>
+      </div>
+    </section>
+
+    <section class="home-section" aria-labelledby="side-quests">
+      <h2 id="side-quests">Side quests</h2>
+      <div class="post-cards">
+        {% for project in page.meta.projects %}
+          <article class="post-card">
+            <h3 class="post-card__title">{{ project.name }}</h3>
+            <p class="home-label">{{ project.status }}</p>
+            <p>{{ project.text }}</p>
+            {% for item in nav if item.posts %}
+              {% for post in item.posts if post.config.slug == project.post %}
+                <p><a class="home-link" href="{{ post.url | url }}">Read how I built it</a></p>
+              {% endfor %}
+            {% endfor %}
+          </article>
+        {% endfor %}
+      </div>
+      <p class="home-note">I write about what I'm building and what I learn along the way. <a class="home-link" href="{{ 'blog/' | url }}">Read the blog</a></p>
+    </section>
+
+    <section class="home-section" aria-labelledby="about">
+      <h2 id="about">About me</h2>
+      <div>
+        {% for answer in page.meta.answers %}
+          <details class="home-row" {% if loop.first %}open{% endif %}>
+            <summary>
+              <h3 class="home-row__title">{{ answer.heading }}</h3>
+            </summary>
+            <div class="home-row__detail home-row__detail--answer">
+              {% for paragraph in answer.paragraphs %}
+                <p>{{ paragraph }}</p>
+              {% endfor %}
+              {% if answer.points %}
+                <ul>
+                  {% for point in answer.points %}
+                    <li><strong>{{ point.name }}:</strong> {{ point.text }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </div>
+          </details>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+{% endblock %}

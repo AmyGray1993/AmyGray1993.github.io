@@ -1,31 +1,49 @@
-site_name: Engineering notes
-site_description: Notes on front-end engineering, design systems, accessibility and working with coding agents.
+site_name: Amy Gray
+site_url: https://amygray1993.github.io/
+site_description: The portfolio and blog of Amy Gray, a full-stack Lead Engineer who loves building intuitive, accessible products.
+copyright: © Amy Gray. Profile photo © 2026 Stephanie Dreams Photography (@stephaniedreamsphotography), all rights reserved.
+
+nav:
+  - Home: index.md
+  - Blog: blog/index.md
+  - LinkedIn: https://www.linkedin.com/in/amy-gray-487b4168
 
 theme:
   name: material
+  custom_dir: overrides
+  font: false
   language: en
   features:
     - content.code.copy
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
+      primary: custom
+      accent: custom
       toggle:
         icon: material/weather-night
         name: Switch to dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
+      primary: custom
+      accent: custom
       toggle:
         icon: material/weather-sunny
         name: Switch to light mode
 
 plugins:
-  - search
   - blog:
-      blog_dir: .
-      post_date_format: long
+      blog_dir: blog
+      archive: false
+      post_date_format: d MMMM yyyy
       post_readtime: true
 
+hooks:
+  - hooks/external_nav_links.py
+
 extra_css:
+  - stylesheets/theme.css
+  - stylesheets/home.css
   - stylesheets/extra.css
 
 markdown_extensions:
