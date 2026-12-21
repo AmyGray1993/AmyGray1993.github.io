@@ -1,0 +1,13 @@
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Site">
+    <a class="site-name" href="{{ nav.homepage.url | url }}">{{ config.site_name }}<span class="site-role">Lead Engineer</span></a>
+    <div class="site-links">
+      {% for item in nav %}
+        {% set in_section = page and not item.is_link and not item.is_homepage and page.url.startswith(item.url) %}
+        <a href="{{ item.url | url }}" {% if item.active or in_section %}aria-current="{{ 'page' if item == page else 'true' }}"{% endif %}>{{ item.title }}</a>
+      {% endfor %}
+    </div>
+    {% include "partials/palette.html" %}
+    {% include "partials/javascripts/palette.html" %}
+  </nav>
+</header>

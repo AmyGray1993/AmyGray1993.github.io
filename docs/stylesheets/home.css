@@ -1,0 +1,263 @@
+.home {
+  width: 100%;
+  padding: 0 0.8rem;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.home h1,
+.home h2,
+.home h3 {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.home h2 {
+  font-size: clamp(1.6rem, 4.2vw, 2.4rem);
+}
+
+.home h3 {
+  font-size: 1.15rem;
+}
+
+.home p {
+  margin: 0;
+}
+
+.home :target {
+  scroll-margin-top: 3.6rem;
+}
+
+.home .headerlink {
+  display: none;
+}
+
+.home-label {
+  color: var(--site-muted);
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.home-hero {
+  display: grid;
+  gap: 1.6rem;
+  padding: 2.4rem 0 3rem;
+}
+
+.home-hero__portrait {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.home-hero__portrait img {
+  width: 9rem;
+  height: 9rem;
+  border: 1px solid var(--site-rule);
+  border-radius: 50%;
+}
+
+.home-hero__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.home-hero__text p {
+  font-size: 1rem;
+  font-weight: 300;
+}
+
+.home-hero__text .home-hero__greeting {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.home h1 {
+  font-size: clamp(1.9rem, 5.4vw, 3rem);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.home h1 em {
+  color: var(--site-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.12em;
+}
+
+.home-section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+  padding: 3rem 0;
+}
+
+.home-section::before {
+  position: absolute;
+  top: 0;
+  left: 33%;
+  width: 33%;
+  height: 2px;
+  background: var(--site-accent);
+  content: "";
+}
+
+.home-skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 2rem;
+}
+
+.home-skill {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--site-rule);
+}
+
+.home-skill p,
+.home-row li,
+.home-row__detail--answer p {
+  color: var(--site-ink-soft);
+  font-size: 0.75rem;
+}
+
+.home-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-tags li {
+  padding: 0.15rem 0.6rem;
+  border-radius: 1rem;
+  background: var(--site-ink);
+  color: var(--site-bg);
+  font-size: 0.6rem;
+  font-weight: 700;
+}
+
+.home-row {
+  border-top: 1px solid var(--site-rule);
+}
+
+.home-row summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1rem;
+  padding: 0.8rem 0;
+  cursor: pointer;
+}
+
+.home-row summary::after {
+  color: var(--site-accent);
+  font-weight: 700;
+  content: "+";
+}
+
+.home-row[open] summary::after {
+  content: "\2212";
+}
+
+.home-row summary:hover .home-row__title,
+.home-row[open] .home-row__title {
+  color: var(--site-accent);
+}
+
+.home .home-row__title {
+  margin-right: auto;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.home-row__detail {
+  margin-bottom: 1.2rem;
+  padding: 1.2rem 1.4rem;
+  border-left: 3px solid var(--site-accent);
+  background: var(--site-well);
+}
+
+.home-row__detail ul {
+  margin: 0;
+  padding-left: 1rem;
+}
+
+.home-row__detail p + ul {
+  margin-top: 0.8rem;
+}
+
+.home-row__detail li + li {
+  margin-top: 0.5rem;
+}
+
+.home-row__detail p + p {
+  margin-top: 0.6rem;
+}
+
+.home-more {
+  border-top: 1px solid var(--site-rule);
+}
+
+.home-more > summary {
+  padding: 0.8rem 0;
+  color: var(--site-accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.home-more > summary:hover {
+  text-decoration: underline;
+}
+
+.home-more[open] .home-more__show,
+.home-more:not([open]) .home-more__hide {
+  display: none;
+}
+
+.home-note {
+  padding: 0.8rem 1.4rem;
+  border: 1px solid var(--site-rule);
+}
+
+.home .post-card .home-label {
+  font-size: 0.55rem;
+}
+
+.home-link {
+  border-bottom: 2px solid var(--site-accent);
+  font-weight: 700;
+}
+
+.home-link:hover {
+  color: var(--site-accent);
+}
+
+@media screen and (min-width: 45em) {
+  .home-hero {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .home-hero__portrait {
+    align-items: center;
+    text-align: center;
+  }
+
+  .home-hero__text {
+    padding-left: 2.4rem;
+    border-left: 1px solid var(--site-rule);
+  }
+}

@@ -1,0 +1,10 @@
+{% macro post_card(post, heading) %}
+  <article class="post-card">
+    <{{ heading }} class="post-card__title"><a href="{{ post.url | url }}">{{ post.title }}</a></{{ heading }}>
+    <p>{{ post.meta.description }}</p>
+    <p class="post-card__meta">
+      <time datetime="{{ post.config.date.created }}">{{ post.config.date.created | date }}</time>
+      · {{ post.config.readtime }} min read
+    </p>
+  </article>
+{% endmacro %}
