@@ -1,0 +1,52 @@
+.md-typeset figure img {
+  border-radius: 0.4rem;
+  box-shadow: var(--md-shadow-z2);
+}
+
+.md-typeset figcaption {
+  max-width: none;
+  font-size: 0.7rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset figure.medium {
+  max-width: 80%;
+}
+
+.md-typeset figure.pair {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: center;
+  gap: 0.8rem;
+  width: 100%;
+  max-width: 36rem;
+}
+
+.md-typeset figure.pair img {
+  flex: none;
+  width: calc(50% - 0.4rem);
+  min-width: 12rem;
+  margin: 0;
+}
+
+.md-typeset figure.pair figcaption {
+  flex-basis: 100%;
+}
+
+.md-typeset h2 {
+  clear: both;
+}
+
+@media screen and (min-width: 45em) {
+  .md-typeset figure.float-right {
+    float: right;
+    max-width: 45%;
+    margin: 0.25em 0 1em 1.5em;
+  }
+
+  .md-typeset figure.float-left {
+    float: left;
+    max-width: 45%;
+    margin: 0.25em 1.5em 1em 0;
+  }
+}
