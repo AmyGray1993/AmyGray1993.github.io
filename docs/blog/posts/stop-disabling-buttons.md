@@ -1,20 +1,22 @@
 ---
 date: 2026-12-22
 slug: stop-disabling-buttons
+tags:
+    - Accessibility
+    - UX
+    - Design systems
 hide:
     - toc
 description: "Why a greyed-out button is a dead end for so many people, and the six-step ladder I use to choose something better."
 ---
 
-# Stop disabling buttons
+# Stop _disabling_ buttons
 
 There is nothing more frustrating than filling in a long form, finally getting to the bottom and finding the submit button is still greyed out - or worse, looks fine but does nothing when you click it! Something's missing, but the page won't tell you what, so you have to scroll back up and check every field.
 
 When building my design system, I was conscious of how easily frustrations like this can ruin a user's experience. I'm the kind of person who will just cancel the form entirely if it isn't immediately obvious what it needs from me. No one has the time or desire to sit there guessing what's missing.
 
 So, before I built a single control, I researched the options and decided how each one should show that it can't be used right now. The answer is rarely `disabled`.
-
-This post covers what's wrong with `disabled`, the six-step ladder I use to choose something better, and the catches I found along the way.
 
 ## What's wrong with `disabled`
 
@@ -35,7 +37,7 @@ The hard part is knowing when to use which, so I put them in order.
 
 Take a page for creating a profile, with a name, an age and a photo. For each control, I start at the top and use the first step that fits:
 
-1. **Leave it enabled:** If the user can fix the problem themselves, let them click, then show them everything that's missing, such as their name and age, in one go. Nobody wants to fix one field, submit again, and find there's another.
+1. **Leave it enabled:** If the user can fix the problem on this page, let them click, then show them everything that's missing, such as their name and age, in one go. Nobody wants to fix one field, submit again, and find there's another.
 2. **Don't show it:** If a control can't be used until something else happens, leave it out until then. A "Change photo" button has no reason to be there before a photo is added.
 3. **Show text, not a field:** If a value can never be edited on this screen, it isn't a field. The email address someone signed up with is just text.
 4. **Make it read-only:** If a field can't be changed right now, but its value is still useful, use `readOnly`. While the profile is saving, people can still focus each field, read it and copy it.
@@ -58,9 +60,9 @@ A short form doesn't need the summary. Moving focus to the first problem is enou
 
 !!! warning "The catch"
 
-    The browser's built-in validation doesn't work this way. It stops at the first problem and shows one message at a time, so a form needs `noValidate` and its own error messages.
+    The browser's built-in validation doesn't work this way. It only has to tell people about one problem, so you can't rely on it to show them all. A form needs `noValidate` and its own error messages.
 
-If a form regularly ends in a long list of errors, the button isn't the problem. I'd mark the required fields, check each one as the user leaves it, or split the form into steps.
+If a form regularly ends in a long list of errors, the button isn't the problem. I'd mark the required fields, or split the form into steps.
 
 ## Not showing it: when nobody will miss it
 
@@ -74,7 +76,7 @@ The question I ask is: **would someone look for it?** Nobody goes looking for "C
 
 ## Fields: read-only, never disabled
 
-I wanted the accessible choice to be the only choice, so my fields don't have a `disabled` prop at all. They take `readOnly` instead, whether it's a text input, a number, a date or a select.
+I wanted the accessible choice to be the only choice, so my fields don't have a `disabled` prop at all. They take `readOnly` instead: text, number and date inputs, selects, checkboxes, radio groups and switches.
 
 That leaves two states to design, build and test: you can edit a field, or you can't. With `disabled` as well, there would be two kinds of "can't", and people would have to work out the difference. A disabled field can't be focused, and the browser leaves its value out when the form is submitted.
 
@@ -82,14 +84,17 @@ Read-only text also keeps its normal colour. If a value is worth showing, it sho
 
 !!! warning "The catch"
 
-    HTML's own `readonly` attribute works on text, number and date inputs, but not on a `<select>` or a checkbox. Base UI, the component library I build on, adds its own `readOnly` prop to both, so I'm relying on that rather than the browser.
+    HTML's own `readonly` attribute works on text, number and date inputs, but not on a `<select>` or a checkbox. Base UI, the component library I build on, has its own `readOnly` prop for both, but test it in a browser and with a screen reader before you rely on it.
 
 ## A blocked control has to say why
 
 Accessibility rules are easy to forget when you're in a hurry, so I wanted this one built into the component. There's no `unavailable` flag. There's one prop, `unavailableReason`, and giving a reason is the only way to block a control:
 
 ```tsx
-<Button label="Publish profile" unavailableReason="Confirm your email address first, using the link we sent you" />
+<Button
+    label="Publish profile"
+    unavailableReason="Confirm your email address first"
+/>
 ```
 
 The button stays focusable, does nothing when it's clicked, and shows the reason underneath. Four details matter:
@@ -106,6 +111,8 @@ The button stays focusable, does nothing when it's clicked, and shows the reason
     An info button that opens a popover works on touch, but everyone has to find it and press it.
 
     Plain text does take up more room, and a tight layout, such as a row of buttons, needs planning for it. But everyone gets the reason without doing anything.
+
+The same prop covers a short wait. While the profile is saving, its fields are read-only, and "Create profile" is blocked with the reason "Saving your profile".
 
 If a page ends up with several blocked controls, each with its own reason, I'd go back to step 2 and ask whether they need to be there at all.
 
