@@ -1,12 +1,17 @@
 ---
 date: 2026-12-19
 slug: building-a-reusable-design-system
+tags:
+    - Design systems
+    - React
+    - Storybook
+    - Claude Code
 hide:
     - toc
 description: "How I built a reusable, accessible design system as a solo engineer working with an AI agent, and what I learned."
 ---
 
-# Building a reusable design system
+# Building a _reusable_ design system
 
 If you're an engineer with ADHD, like me, you'll understand the need to constantly build new things. I love building applications, and I'm passionate about clean, intuitive, accessible user experiences. So many ideas led to so many apps, and I found myself rebuilding the same basic components in every repository. It was time to build my own reusable design system.
 

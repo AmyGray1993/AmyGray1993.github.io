@@ -45,6 +45,7 @@ hooks:
 extra_css:
   - stylesheets/theme.css
   - stylesheets/home.css
+  - stylesheets/blog.css
   - stylesheets/extra.css
 
 markdown_extensions:
