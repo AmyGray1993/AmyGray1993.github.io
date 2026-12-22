@@ -1,6 +1,8 @@
 ---
-date: 2026-12-19
+date: 2026-12-22
 slug: stop-disabling-buttons
+hide:
+    - toc
 description: "Why a greyed-out control is a dead end for many users, and the rule my design system uses instead: the least restrictive signal first, and a visible reason when a control is blocked."
 ---
 
