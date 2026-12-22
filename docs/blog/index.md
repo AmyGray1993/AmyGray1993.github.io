@@ -7,5 +7,5 @@ hide:
 
 # Things I'm probably _overthinking_.
 
-Mostly front-end engineering, design systems, accessibility, UX and working with coding agents.
+Mostly full-stack engineering, design systems, accessibility, UX and working with coding agents.
 { .lead }
