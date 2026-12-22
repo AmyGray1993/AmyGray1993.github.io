@@ -37,6 +37,8 @@
   --site-well: #efefef;
   --site-accent: #cc3d00;
   --site-accent-on-well: #b83600;
+  --md-code-hl-keyword-color: #2f56a3;
+  --md-code-hl-string-color: #176640;
 }
 
 @media screen {
@@ -145,10 +147,13 @@
   font-size: 2.2rem;
 }
 
+.home h1 em,
+.md-typeset h1 em {
+  color: var(--site-accent);
+}
+
 .md-typeset h2 {
-  margin-top: 2.4em;
-  padding-top: 0.8rem;
-  border-top: 1px solid var(--site-rule);
+  margin-top: 2em;
   font-size: 1.5rem;
 }
 
@@ -232,6 +237,24 @@
   margin-top: auto;
   color: var(--site-muted);
   font-size: 0.65rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 0.15rem 0.6rem;
+  border-radius: 1rem;
+  background: var(--site-ink);
+  color: var(--site-bg);
+  font-size: 0.6rem;
+  font-weight: 700;
 }
 
 .md-footer-meta {
