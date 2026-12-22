@@ -1,0 +1,57 @@
+{% extends "main.html" %}
+{% from "partials/post-card.html" import post_card, post_date with context %}
+{% set title, body = page.content.split("</h1>", 1) %}
+{% block container %}
+  <div class="md-content" data-md-component="content">
+    <article class="post">
+      <header class="post-header md-typeset">
+        <a class="post-back" href="{{ page.parent.url | url }}"><span aria-hidden="true">←</span> All posts</a>
+        {{ title }}</h1>
+        <p class="lead">{{ page.meta.description }}</p>
+        <div class="post-byline">
+          <img src="{{ 'assets/amy-gray.jpg' | url }}" alt="" width="48" height="48">
+          <p><strong>{{ config.site_name }}</strong><br>{{ post_date(page) }}</p>
+        </div>
+      </header>
+      <div class="post-layout">
+        <nav class="post-contents" aria-labelledby="on-this-page">
+          <p id="on-this-page" class="home-label">On this page</p>
+          <ul>
+            {% for section in (page.toc | first).children %}
+              <li><a href="{{ section.url }}">{{ section.title }}</a></li>
+            {% endfor %}
+          </ul>
+        </nav>
+        <div class="post-body md-typeset">
+          {{ body }}
+        </div>
+      </div>
+      <footer class="post-footer">
+        <div class="post-author md-typeset">
+          <img src="{{ 'assets/amy-gray.jpg' | url }}" alt="" width="96" height="96">
+          <div>
+            <h2>Hi, I'm Amy Gray.</h2>
+            <p>I'm a full-stack Lead Engineer who loves building intuitive, accessible products.</p>
+            <p>
+              <a href="{{ nav.homepage.url | url }}">More about me</a>
+              {% for item in nav if item.title == "LinkedIn" %}· <a href="{{ item.url }}">{{ item.title }}</a>{% endfor %}
+            </p>
+          </div>
+        </div>
+        {% for item in nav if item.posts %}
+          {% set other_posts = item.posts | rejectattr("url", "equalto", page.url) | list %}
+          {% if other_posts %}
+            <section class="post-more" aria-labelledby="keep-reading">
+              <div class="md-typeset"><h2 id="keep-reading">Keep reading</h2></div>
+              <div class="post-cards">
+                {% for post in other_posts[:2] %}
+                  {{ post_card(post, "h3") }}
+                {% endfor %}
+              </div>
+            </section>
+          {% endif %}
+        {% endfor %}
+      </footer>
+    </article>
+  </div>
+{% endblock %}

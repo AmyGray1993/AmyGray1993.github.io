@@ -6,7 +6,7 @@ hide:
     - toc
 skills:
     - name: "Front end"
-      text: "The front end is where I'm happiest, and I like to keep it simple, with the clever logic in the back end. I build customer-facing features, from design systems and components up to routing, data fetching and the types that hold them together."
+      text: "I enjoy building the parts people use, and I like to keep them simple, with the clever logic in the back end. I build customer-facing features, from design systems and components up to routing, data fetching and the types that hold them together."
       tags:
           - "React"
           - "Next.js"

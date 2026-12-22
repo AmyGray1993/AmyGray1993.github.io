@@ -84,13 +84,6 @@
   text-wrap: balance;
 }
 
-.home h1 em {
-  color: var(--site-accent);
-  text-decoration: underline;
-  text-decoration-thickness: 0.08em;
-  text-underline-offset: 0.12em;
-}
-
 .home-section {
   position: relative;
   display: flex;
@@ -128,24 +121,6 @@
 .home-row__detail--answer p {
   color: var(--site-ink-soft);
   font-size: 0.75rem;
-}
-
-.home-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0.2rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.home-tags li {
-  padding: 0.15rem 0.6rem;
-  border-radius: 1rem;
-  background: var(--site-ink);
-  color: var(--site-bg);
-  font-size: 0.6rem;
-  font-weight: 700;
 }
 
 .home-row {

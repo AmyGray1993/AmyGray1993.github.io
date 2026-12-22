@@ -15,7 +15,7 @@ python -m venv .venv
 ## Edit the content
 
 - **Home page:** `docs/index.md`. Most of the content is in its front matter.
-- **Blog posts:** one Markdown file each in `docs/blog/posts/`, with a `date`, `slug` and `description`.
+- **Blog posts:** one Markdown file each in `docs/blog/posts/`, with a `date`, `slug`, `description` and `tags`. The description shows on the post's card and under its title.
 
 ## Copyright
 
