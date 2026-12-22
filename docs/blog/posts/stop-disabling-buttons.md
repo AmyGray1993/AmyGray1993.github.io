@@ -3,113 +3,119 @@ date: 2026-12-22
 slug: stop-disabling-buttons
 hide:
     - toc
-description: "Why a greyed-out control is a dead end for many users, and the rule my design system uses instead: the least restrictive signal first, and a visible reason when a control is blocked."
+description: "Why a greyed-out button is a dead end for so many people, and the six-step ladder I use to choose something better."
 ---
 
-# Stop disabling buttons: a five-step ladder for unavailable controls
+# Stop disabling buttons
 
-A submit button stays greyed out until the form is complete. It's one of the most common patterns on the web, and it quietly fails a lot of people.
+There is nothing more frustrating than filling in a long form, finally getting to the bottom and finding the submit button is still greyed out - or worse, looks fine but does nothing when you click it! Something's missing, but the page won't tell you what, so you have to scroll back up and check every field.
 
-Before building any controls for my personal design system, I wrote down one rule for how a control shows it can't be used right now. This post is that rule and the reasoning behind it.
+When building my design system, I was conscious of how easily frustrations like this can ruin a user's experience. I'm the kind of person who will just cancel the form entirely if it isn't immediately obvious what it needs from me. No one has the time or desire to sit there guessing what's missing.
+
+So, before I built a single control, I researched the options and decided how each one should show that it can't be used right now. The answer is rarely `disabled`.
+
+This post covers what's wrong with `disabled`, the six-step ladder I use to choose something better, and the catches I found along the way.
 
 ## What's wrong with `disabled`
 
-The native `disabled` attribute does three things at once:
+`disabled` is the obvious choice. It's built into HTML, it's one word, and the browser blocks the click for you. But it also takes things away from the people using the page:
 
-- **It takes the control out of the tab order,** so a keyboard user never lands on it.
-- **It ignores the pointer,** so clicking it does nothing at all.
-- **It explains nothing.** A screen reader user may never find out the button exists, and a sighted user sees a grey button with no clue what to do about it.
+- **Keyboard users can't reach it:** It's taken out of the tab order, so pressing Tab skips straight past it.
+- **Screen reader users can miss it:** Someone tabbing through the form may never find out there's a submit button at all.
+- **It doesn't tell the user why:** Clicking it does nothing, and the button itself can't tell you what's missing.
 
-That third point is the real problem. A greyed-out control with no explanation is a dead end: the user knows they can't continue, but not why, and the interface gives them nothing to act on.
+HTML and ARIA, the set of attributes that describe a page to assistive technology such as screen readers, already have gentler options:
 
-HTML and ARIA already have gentler options. `aria-disabled="true"` marks a control as unavailable while keeping it focusable, so assistive technology can still find it and announce it. `readOnly` keeps a field's value readable and copyable while stopping edits. The question is when to use which.
+- **`aria-disabled="true"`:** Tells assistive technology that a control is unavailable, but keeps it focusable, so people can still reach it.
+- **`readonly`:** Stops a field being edited, but people can still read and copy its value.
+
+The hard part is knowing when to use which, so I put them in order.
 
 ## The ladder
 
-Work down the list and use the first step that fits:
+Take a page for creating a profile, with a name, an age and a photo. For each control, I start at the top and use the first step that fits:
 
-1. **Don't render it.** If a control can't be used until something else happens, leave it out until it can.
-2. **Show text, not a field.** A value that's shown but never editable on this screen is text, not an input.
-3. **Read-only.** A field whose value can be read, focused and copied, but not changed, uses `readOnly`.
-4. **Blocked, with a reason.** A control that has to stay visible but can't be used gets `aria-disabled="true"`, stays focusable, ignores clicks and changes, and shows why it's blocked.
-5. **Native `disabled`, last.** Only for a brief, obvious state the user can undo, such as a number stepper's increase button at its maximum.
+1. **Leave it enabled:** If the user can fix the problem themselves, let them click, then show them everything that's missing, such as their name and age, in one go. Nobody wants to fix one field, submit again, and find there's another.
+2. **Don't show it:** If a control can't be used until something else happens, leave it out until then. A "Change photo" button has no reason to be there before a photo is added.
+3. **Show text, not a field:** If a value can never be edited on this screen, it isn't a field. The email address someone signed up with is just text.
+4. **Make it read-only:** If a field can't be changed right now, but its value is still useful, use `readOnly`. While the profile is saving, people can still focus each field, read it and copy it.
+5. **Block it, and say why:** If clicking can't help, but people need to know the control exists, use `aria-disabled="true"`, keep it focusable, and show the reason next to it. A "Publish profile" button could say "Confirm your email address first, using the link we sent you".
+6. **Use `disabled`, as a last resort:** Only when the reason is obvious and the user can undo it, such as the plus button on a number field that's already at its maximum.
 
-The order matters. Each step down takes away more from the user, so the ladder reaches for the least restrictive option first. Most controls that would have been disabled turn out to fit step 1 or step 3.
+The order matters. The first four steps avoid a blocked control altogether, the fifth explains it, and only the last leaves the user to work it out.
+
+## Leaving it enabled: show every problem at once
+
+Step 1 only works if the click does something useful. An enabled button that fails silently is worse than a grey one, because it looks like it should work.
+
+So when someone submits a form with problems, they should see all of them:
+
+- **A message beside each field:** It says how to fix the problem, not only that there is one. "Enter your name" is more helpful than "Required".
+- **A summary at the top of a long form:** It lists every problem and links each one to its field. Focus moves to it, so a keyboard or screen reader user lands on the list instead of having to hunt for each error.
+- **Messages that clear as you go:** Once a field is fixed, its message disappears, so you can see what's left without submitting again.
+
+A short form doesn't need the summary. Moving focus to the first problem is enough, as long as every message still shows.
+
+!!! warning "The catch"
+
+    The browser's built-in validation doesn't work this way. It stops at the first problem and shows one message at a time, so a form needs `noValidate` and its own error messages.
+
+If a form regularly ends in a long list of errors, the button isn't the problem. I'd mark the required fields, check each one as the user leaves it, or split the form into steps.
+
+## Not showing it: when nobody will miss it
+
+The simplest unavailable control is one that isn't there. There's nothing to explain, and less on the page to read.
+
+The question I ask is: **would someone look for it?** Nobody goes looking for "Change photo" before they've added one, so it can stay hidden. But if someone has filled in their whole profile and there's no "Publish profile" button, they'll think they're in the wrong place, or that something's broken. That button should stay, and say why it's blocked.
+
+!!! warning "The catch"
+
+    Swapping one control for another can lose someone's place. Once a photo is added, "Change photo" replaces "Add photo", and if the button they were on disappears, keyboard focus goes with it. Focus needs to move to the new button.
 
 ## Fields: read-only, never disabled
 
-The field components, such as text inputs, number and date fields and selects, take a `readOnly` prop and have no `disabled` prop at all. Read-only covers the usual reason a field was disabled, while keeping the value usable: you can still focus it, read it and copy it.
+I wanted the accessible choice to be the only choice, so my fields don't have a `disabled` prop at all. They take `readOnly` instead, whether it's a text input, a number, a date or a select.
 
-That gives a field two states, editable or read-only, instead of a third, greyed state that looks almost the same as read-only but behaves differently. A form that's saving makes its fields read-only too.
+That leaves two states to design, build and test: you can edit a field, or you can't. With `disabled` as well, there would be two kinds of "can't", and people would have to work out the difference. A disabled field can't be focused, and the browser leaves its value out when the form is submitted.
 
-Read-only text uses the normal text colour, not the faded "disabled" colours, because the user is meant to read it.
+Read-only text also keeps its normal colour. If a value is worth showing, it should be easy to read, so it doesn't get the faded grey of a disabled field. It still needs to look different from a field you can edit, or people will click into it and wonder why they can't type.
+
+!!! warning "The catch"
+
+    HTML's own `readonly` attribute works on text, number and date inputs, but not on a `<select>` or a checkbox. Base UI, the component library I build on, adds its own `readOnly` prop to both, so I'm relying on that rather than the browser.
 
 ## A blocked control has to say why
 
-For step 4, a component doesn't take an `unavailable` flag. It takes one prop, `unavailableReason`, and that prop is what makes it unavailable:
+Accessibility rules are easy to forget when you're in a hurry, so I wanted this one built into the component. There's no `unavailable` flag. There's one prop, `unavailableReason`, and giving a reason is the only way to block a control:
 
 ```tsx
-<Button label="Submit" unavailableReason="Fill in the start date first" />
+<Button label="Publish profile" unavailableReason="Confirm your email address first, using the link we sent you" />
 ```
 
-That renders a button that stays focusable and does nothing when activated, with the sentence shown underneath it. Three details make it work:
+The button stays focusable, does nothing when it's clicked, and shows the reason underneath. Four details matter:
 
-- **There's no way to block a control without a reason.** The component throws an error if `unavailableReason` is an empty string, so "blocked, no explanation" can't ship.
-- **The reason is visible text,** linked to the control with `aria-describedby`. Mouse, keyboard, touch and screen reader users all get it, without hovering or an extra step.
-- **The reason is readable.** It meets normal text contrast, even though the blocked control itself uses the faded colours.
+- **An empty reason throws an error:** I can't block a control and leave the explanation for later.
+- **The reason is visible text:** It's linked to the button with `aria-describedby`, so a screen reader can read it out with the button's name.
+- **The reason is easy to read:** The button uses faded colours, but the reason meets normal text contrast.
+- **The component ignores the click:** `aria-disabled` only tells assistive technology that a button is unavailable. It doesn't stop the click, so that needs its own code and its own test.
 
-A sketch of how a component might put that together. This is illustrative rather than the real component, which is still to be built:
+!!! question "Why not a tooltip?"
 
-```tsx
-type ButtonProps = { label: string; unavailableReason?: string; onClick?: () => void };
+    It was tempting, because it keeps the page tidy. But you can't hover on a touchscreen, and Base UI turns its tooltips off on touch devices. Its guidance says not to put anything in one that people can't afford to miss, and why a button is blocked is exactly that.
 
-export function Button({ label, unavailableReason, onClick }: ButtonProps) {
-    const reasonId = useId();
-    if (unavailableReason === '') throw new Error('Button: unavailableReason must not be empty');
-    const isUnavailable = unavailableReason !== undefined;
+    An info button that opens a popover works on touch, but everyone has to find it and press it.
 
-    return (
-        <>
-            <button
-                type="button"
-                aria-disabled={isUnavailable || undefined}
-                aria-describedby={isUnavailable ? reasonId : undefined}
-                onClick={isUnavailable ? undefined : onClick}
-            >
-                {label}
-            </button>
-            {isUnavailable && <p id={reasonId}>{unavailableReason}</p>}
-        </>
-    );
-}
-```
+    Plain text does take up more room, and a tight layout, such as a row of buttons, needs planning for it. But everyone gets the reason without doing anything.
 
-Because `aria-disabled` on its own doesn't stop a click, the component has to ignore its own click and change handlers while it's blocked, and a test checks that it does.
+If a page ends up with several blocked controls, each with its own reason, I'd go back to step 2 and ask whether they need to be there at all.
 
-## Why not a tooltip?
+## Two questions to ask
 
-Putting the reason in a tooltip keeps layouts compact, and it was the most tempting alternative. It was rejected for two reasons.
+You don't need a design system to use any of this. Next time you're about to add `disabled`, ask two questions:
 
-The component library I build on, Base UI, disables tooltips on touch devices, and its own guidance says a user shouldn't miss critical information if they never see one. The reason a control is blocked is exactly that kind of information.
+1. **Can clicking it help?** If so, leave it enabled and show people what needs fixing.
+2. **Would someone look for it?** If not, don't show it. If they would, keep it there and say why they can't use it.
 
-A popover button next to the control would work on touch, but it costs every user an extra step and adds a Tab stop to every blocked control. Showing the reason as text reaches everyone at once.
+Whichever you choose, it's only there to help the person using the page, not to protect anything. Someone can always get around a blocked button, so the server still has to check what they're allowed to do.
 
-## The trade-offs
-
-This isn't free, and the decision record says so:
-
-- **Reasons take space.** A blocked button in a row of buttons pushes its reason underneath the row, so dense layouts need designing for it.
-- **Authors write a sentence every time.** Every blocked control needs a reason that tells the user what to do.
-- **Read-only needs its own styling,** which reads as "not editable" without looking unavailable.
-
-There's also a signal to watch for. A screen with several blocked controls, each with its own reason, usually means step 1 fits better: don't show those controls yet.
-
-## The point of making it a rule
-
-None of these ideas is new on its own. What changes things is putting them into the component API, so the accessible choice is also the easiest one to write. There's no `disabled` prop on a field to reach for, and no way to block a button without explaining why.
-
-Security doesn't change either way. A blocked control still prevents the action in the browser, but an app has to enforce what a user may do on its server, whatever a button looks like.
-
----
-
-_Drafted with Claude Code (Claude Opus 5.5) from my design system's decision record, then edited by me._
+I'm the person who gives up on the form, so I'd love to know: what's the worst one you've had to fill in?
