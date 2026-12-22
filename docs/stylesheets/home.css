@@ -117,7 +117,7 @@
 }
 
 .home-skill p,
-.home-row li,
+.home-row ul:not(.tags) li,
 .home-row__detail--answer p {
   color: var(--site-ink-soft);
   font-size: 0.75rem;
@@ -165,17 +165,21 @@
   background: var(--site-well);
 }
 
-.home-row__detail ul {
+.home-row__detail ul:not(.tags) {
   margin: 0;
   padding-left: 1rem;
 }
 
-.home-row__detail p + ul {
+.home-row__detail p + ul:not(.tags) {
   margin-top: 0.8rem;
 }
 
-.home-row__detail li + li {
+.home-row__detail ul:not(.tags) li + li {
   margin-top: 0.5rem;
+}
+
+.home-row__detail .tags {
+  margin-top: 0.8rem;
 }
 
 .home-row__detail p + p {

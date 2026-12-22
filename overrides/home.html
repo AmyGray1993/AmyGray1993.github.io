@@ -13,6 +13,13 @@
           <li>{{ bullet }}</li>
         {% endfor %}
       </ul>
+      {% if role.tags %}
+        <ul class="tags">
+          {% for tag in role.tags %}
+            <li>{{ tag }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
     </div>
   </details>
 {% endmacro %}
