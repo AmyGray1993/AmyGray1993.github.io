@@ -213,7 +213,12 @@ answers:
       paragraphs:
           - "Working with an agent lets me move faster than ever, but I don't leave it to run unsupervised. I decide what gets built, I review what comes back, and I'm responsible for what ships."
           - "An agent follows the rules that are written down, not the ones I'd remember to mention. That's why I write the design and the decisions down before the code."
+          - "I build my own tools for it too. I've written Claude Code skills for the jobs I do again and again, like planning a piece of work, writing a decision record or reviewing a branch before I open a pull request. I've also set up agents for the noisy jobs, like running all the checks, so the main conversation stays on the decisions."
           - "In my personal projects I've set up a React single-page app and a Hono API on Cloudflare Workers, in one Nx monorepo with TypeScript types shared from end to end. I'm no designer, so I use pen.dev, connected to Claude Code inside VS Code, to work designs out before I build them. The design files live in the repository, and a unit test fails if the design library and the code theme disagree."
+    - heading: "How I build for other developers"
+      paragraphs:
+          - "At work, I turned the design system I'd defined with our UX designer into a React theme wrapper, so engineers get components that already match the designs. I also led the team that built our component library, and we document it in Storybook so anyone can see how a component works before they use it."
+          - "At home, I'm building my own design system as a package my apps can share. I want it to be hard to use wrongly: TypeScript catches mistakes before the code runs, and the build fails if a colour pairing doesn't have enough contrast."
 ---
 
 # I love building *intuitive, accessible* products.
